@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>FrameCalc v16.9 — mit SVG-Fenstergalerie</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{brand:'#0ea5e9',brand2:'#22c55e'}}}}</script>
+  <style>
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:1rem;padding:1rem}
+    .lbl{display:block;font-size:.9rem;color:#475569;margin-bottom:.25rem}
+    .inp{width:100%;padding:.6rem .75rem;border:1px solid #cbd5e1;border-radius:.6rem;background:#fff}
+    .btn{padding:.55rem .85rem;border-radius:.65rem}
+    .btn-solid{background:#0ea5e9;color:#fff}
+    .btn-outline{border:1px solid #cbd5e1;background:#fff}
+    .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;background:#fff;font-size:14px}
+    .iconGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem}
+    .iconCard{border:1px solid #e2e8f0;border-radius:.7rem;padding:.35rem;cursor:pointer;background:#fff}
+    .iconCard.active{outline:2px solid #0ea5e9; outline-offset:2px}
+    .iconSvg{width:100%;height:auto;display:block}
+    .photo-thumb{width:100%;height:96px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0}
+    @media (max-width:1024px){ .iconGrid{grid-template-columns:repeat(4,1fr)} }
+    @media (max-width:640px){ .iconGrid{grid-template-columns:repeat(3,1fr)} }
+    @media print {.noprint{display:none !important} body{background:#fff!important}}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200 noprint">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-brand text-white grid place-items-center font-black">FC</div>
+      <div class="font-extrabold tracking-tight">FrameCalc</div>
+      <div class="text-xs text-slate-500">Innenanschlag · Fuge innen 15–20 mm</div>
+      <div class="grow"></div>
+      <button id="btnCalcAll" class="btn btn-solid">Berechnen (Alle)</button>
+      <button id="btnPDF" class="btn ml-2 bg-rose-600 text-white">📄 PDF</button>
+    </div>
+  </header>
+
+  <main id="exportRoot" class="max-w-7xl mx-auto px-4 py-6">
+    <!-- Setup -->
+    <section class="card mb-6 noprint">
+      <div class="flex flex-wrap gap-3 items-end">
+        <div class="text-sm text-slate-600">Profil:</div>
+        <button class="btn btn-outline" data-prof="70" data-addw="100">PVC 70 mm (B+100/H+50)</button>
+        <button class="btn btn-outline" data-prof="80" data-addw="120">PVC 80 mm (B+120/H+60)</button>
+        <div class="grow"></div>
+        <div>
+          <label class="lbl">Anzahl Fenster</label>
+          <select id="count" class="inp w-36"></select>
+        </div>
+        <button id="btnBuild" class="btn btn-outline">Neu aufbauen</button>
+        <button id="btnDemo" class="btn btn-solid">Demo füllen</button>
+        <button id="btnMirror" class="btn btn-outline">Spiegelmaß angleichen</button>
+      </div>
+    </section>
+
+    <!-- Fensterkarten -->
+    <section id="rows" class="grid lg:grid-cols-2 gap-4"></section>
+
+    <!-- Übersicht -->
+    <section class="card mt-6">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-semibold">Gesamtübersicht</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead class="text-left text-slate-500 border-b">
+            <tr>
+              <th class="py-2 pr-4">#</th>
+              <th class="py-2 pr-4">Raum</th>
+              <th class="py-2 pr-4">Typ</th>
+              <th class="py-2 pr-4">Rollladen</th>
+              <th class="py-2 pr-4">Bestellmaß (B×H)</th>
+              <th class="py-2 pr-4">Fugen L/R/O</th>
+              <th class="py-2 pr-4">RV L/R/O</th>
+            </tr>
+          </thead>
+          <tbody id="out" class="divide-y"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
